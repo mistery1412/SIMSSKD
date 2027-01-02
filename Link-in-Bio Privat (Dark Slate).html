@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raka Pratama | Link-in-Bio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Palet warna utama sesuai referensi Dark Slate */
+        :root {
+            --bg-page: #0f1216;
+            --bg-card: #181f27;
+            --border-card: #2b3541;
+            --bg-link: #1d2630;
+            --border-link: #323f4e;
+            --text-primary: #f3f4f6;
+            --text-secondary: #b0b8c4;
+            --accent-blue: #7ab8f5;
+            --accent-text: #0f172a;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Kartu utama terpusat */
+        .main-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+        }
+
+        /* Animasi halus saat halaman dimuat */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        /* Tombol tautan reguler */
+        .link-btn {
+            background-color: var(--bg-link);
+            border: 1px solid var(--border-link);
+            border-radius: 11px;
+            color: var(--text-primary);
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .link-btn .link-subtitle {
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        .link-btn .link-icon {
+            color: var(--accent-blue);
+            transition: color 0.2s ease;
+        }
+
+        .link-btn:hover {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: var(--accent-text);
+            transform: translateY(-1px);
+        }
+
+        .link-btn:hover .link-subtitle,
+        .link-btn:hover .link-icon {
+            color: var(--accent-text);
+        }
+
+        .link-btn:active {
+            transform: translateY(0) scale(0.99);
+        }
+
+        /* Tombol tautan utama / featured */
+        .link-btn-featured {
+            background-color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+            border-radius: 11px;
+            color: var(--accent-text);
+            transition: filter 0.2s ease, transform 0.15s ease;
+        }
+
+        .link-btn-featured .link-subtitle,
+        .link-btn-featured .link-icon {
+            color: rgba(15, 23, 42, 0.8);
+        }
+
+        .link-btn-featured:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .link-btn-featured:active {
+            transform: translateY(0) scale(0.99);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 antialiased selection:bg-[#7ab8f5] selection:text-[#0f172a]">
+
+    <!-- Kartu Utama (Mobile-first, maks lebar 420px) -->
+    <main class="main-card w-full max-w-[420px] p-6 sm:p-7 animate-fade-up">
+
+        <!-- Bagian Profil -->
+        <section class="flex flex-col items-center text-center mb-7">
+            <!-- Foto Profil Lingkaran -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-[#1d2630] border border-[#323f4e] mb-4">
+                <img id="profileAvatar"
+                    src=""
+                    onerror="this.src='https://placehold.co/240x240/1d2630/7ab8f5?text=Foto'"
+                    alt="Foto Profil"
+                    class="w-full h-full object-cover rounded-full bg-[#0f1216]">
+            </div>
+
+            <!-- Nama Lengkap -->
+            <h1 id="profileName" class="text-xl sm:text-2xl font-bold tracking-tight text-[#f3f4f6] mb-1.5"></h1>
+
+            <!-- Bio Singkat -->
+            <p id="profileBio" class="text-sm leading-relaxed text-[#b0b8c4] max-w-xs"></p>
+        </section>
+
+        <!-- Daftar Tombol Tautan -->
+        <div id="linksContainer" class="flex flex-col gap-3 w-full">
+            <!-- Dirender otomatis dari objek BIO_CONFIG -->
+        </div>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- KONFIGURASI PROFIL & TAUTAN (SILAKAN EDIT BAGIAN INI SESUAI KEBUTUHAN) -->
+    <!-- ===================================================================== -->
+    <script>
+        const BIO_CONFIG = {
+            // 1. DATA PROFIL
+            avatarUrl: "https://placehold.co/240x240/1d2630/7ab8f5?text=RP", // Ganti dengan URL foto atau path lokal (misal: "./foto.jpg")
+            name: "Raka Pratama",                                            // Ganti dengan nama Anda
+            bio: "Kumpulan tautan pribadi, dokumen penting, dan akses cepat proyek.", // Ganti dengan bio singkat Anda
+
+            // 2. DAFTAR TAUTAN
+            // - title    : Judul utama tombol tautan
+            // - subtitle : Keterangan singkat di bawah judul (opsional, bisa dikosongkan "")
+            // - url      : Alamat tautan tujuan (awalan https://)
+            // - featured : Set ke true jika ingin tombol berwarna biru langit (#7ab8f5) secara default
+            links: [
+                {
+                    title: "Mulai Simulasi CAT SKD",
+                    subtitle: "Akses cepat halaman utama",
+                    url: "https://example.com/simulasi",
+                    featured: true
+                },
+                {
+                    title: "Portofolio Karya",
+                    subtitle: "Kumpulan studi kasus & proyek terpilih",
+                    url: "https://example.com/portofolio",
+                    featured: false
+                },
+                {
+                    title: "Dokumen & Arsip",
+                    subtitle: "Akses file dan catatan penting",
+                    url: "https://example.com/dokumen",
+                    featured: false
+                },
+                {
+                    title: "Blog & Catatan",
+                    subtitle: "Tulisan seputar teknologi & produktivitas",
+                    url: "https://example.com/blog",
+                    featured: false
+                },
+                {
+                    title: "Kontak Langsung",
+                    subtitle: "Kirim pesan melalui WhatsApp",
+                    url: "https://wa.me/6281234567890",
+                    featured: false
+                }
+            ]
+        };
+
+        // Fungsi keamanan untuk mencegah karakter HTML rusak/XSS
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text || "";
+            return div.innerHTML;
+        }
+
+        // Fungsi untuk menampilkan data profil dan daftar tautan ke halaman
+        function renderPage() {
+            // Perbarui judul tab browser
+            document.title = `${BIO_CONFIG.name} | Link-in-Bio`;
+
+            // Render Profil
+            const avatarEl = document.getElementById("profileAvatar");
+            avatarEl.src = BIO_CONFIG.avatarUrl;
+            avatarEl.alt = `Foto Profil ${BIO_CONFIG.name}`;
+            document.getElementById("profileName").textContent = BIO_CONFIG.name;
+            document.getElementById("profileBio").textContent = BIO_CONFIG.bio;
+
+            // Render Daftar Tautan
+            const linksContainer = document.getElementById("linksContainer");
+            linksContainer.innerHTML = "";
+
+            BIO_CONFIG.links.forEach((link) => {
+                const a = document.createElement("a");
+                a.href = link.url || "#";
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.className = `${link.featured ? "link-btn-featured" : "link-btn"} w-full px-4 py-3.5 flex items-center justify-between gap-3 cursor-pointer`;
+
+                a.innerHTML = `
+                    <div class="flex-1 min-w-0 text-left">
+                        <div class="text-sm sm:text-[15px] font-semibold leading-snug truncate">${escapeHtml(link.title)}</div>
+                        ${link.subtitle ? `<div class="link-subtitle text-xs truncate mt-0.5">${escapeHtml(link.subtitle)}</div>` : ""}
+                    </div>
+                    <i data-lucide="chevron-right" class="link-icon w-4 h-4 shrink-0"></i>
+                `;
+
+                linksContainer.appendChild(a);
+            });
+
+            // Inisialisasi ikon Lucide
+            lucide.createIcons();
+        }
+
+        // Jalankan render saat halaman siap
+        renderPage();
+    </script>
+</body>
+</html>
